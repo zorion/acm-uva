@@ -13,10 +13,21 @@ def solve(data):
     return result
 
 
-def get_arrangements(data):
+def old_get_arrangements(data):
     counter = count_letters(data)
     result = []
     for option in itertools.permutations(WAYPOINTS):
+        aux = ""
+        for c in option:
+            aux += c * counter[c]
+        result.append(aux)
+    return result
+
+
+def get_arrangements(data):
+    counter = count_letters(data)
+    result = []
+    for option in ["rvbgyo"]:
         aux = ""
         for c in option:
             aux += c * counter[c]
