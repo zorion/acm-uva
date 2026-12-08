@@ -1,8 +1,3 @@
-WAYPOINTS = "roygbv"
-WAYPOS = {c: i for i, c in enumerate(WAYPOINTS)}
-WAYLEN = len(WAYPOINTS)
-
-
 def solve(data):
     squares = 0
     for x, y in get_left_tops(data):
