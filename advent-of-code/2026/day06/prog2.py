@@ -6,7 +6,6 @@ def solve(data):
     x1 = find_element(tbl, "1")
     x2 = find_element(tbl, "2")
     x3 = find_element(tbl, "3")
-    print("found 1 to 3:", x1, x2, x3)
     try:
         # my.in
         result = find_element(tbl, "2026")
@@ -14,7 +13,6 @@ def solve(data):
     except Exception:
         # sample.in
         result = find_element(tbl, "7")
-        print("got 7 at", result)
         result = fix_sample(result, x1, x2, x3, len(tbl))
 
     return result
@@ -24,6 +22,7 @@ def find_element(square, id):
     for j, line in enumerate(square):
         for i, x in enumerate(line):
             if x == id:
+                print(f"Found {id} in ({i}, {j})")
                 return (i, j)
     raise ValueError(f"id {id} not found")
 
@@ -48,6 +47,11 @@ def _fix(target, x1, pos1, x2, pos2, x3, pos3, size):
             if origin != get_origin(y3, pos3):
                 continue
             new_target = get_rotation(target, rot, inv, size)
+            print(
+                f"Found good orientation, so {target} goes to {new_target}"
+                f" (Rotate {360 - 90 * rot} and invert={bool(inv)}),"
+                f" and we need to apply {origin}"
+            )
             result = apply_origin(new_target, origin)
     return result
 
